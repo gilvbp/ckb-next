@@ -246,10 +246,13 @@ void KbBind::update(QFile& cmd, int notify, bool force){
                 QVector<QStringRef> macroContent = act->value().splitRef(':');
 #endif
                 // Fields used: 1 - daemon string, 5 - repetition delay
-                if (macroContent.at(1).length() > 0)
+                if (macroContent.at(1).length() > 0) {
                     macros.append("macro " + keyLatin1 + ":" + macroContent.at(1).toLatin1());
-                if (macroContent.length() > 5 && macroContent.at(5).length() > 0)
-                    macros.append(":" + macroContent.at(5).toLatin1());
+                    if (macroContent.length() > 5 && macroContent.at(5).length() > 0)
+                        macros.append(":" + macroContent.at(5).toLatin1());
+                    // Separate the definitions, otherwise the next one gets merged into the last action of this one
+                    macros.append("\n");
+                }
             }
         } else {
             // Otherwise, write the binding
